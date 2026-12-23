@@ -1,28 +1,26 @@
 <div align="center">
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/panel-sidebar.svg">
-  <source media="(prefers-color-scheme: light)" srcset="assets/panel-docs-light.svg">
-  <img alt="Kingdom Panel Logo" src="assets/panel-sidebar.svg" width="360">
-</picture>
+<img src="assets/panel-favicon.svg" alt="Kingdom Panel" width="112" />
 
-# Kingdom Panel
+# KINGDOM PANEL
 
-**Production Xray / 3x-ui & Tunnel Control Panel**  
-Built for multi-protocol VPN management, dual API / Standalone security, and unified VPS operations.
+**Official Multi-Protocol Xray & VPS Control Panel by [Kingdom VPN Hub](https://kingdomvpnhub.online)**  
+Engineered for high-reliability VPN operations, dual API / Standalone security, and clean bilingual (ខ្មែរ / EN) management.
 
-![Version](https://img.shields.io/badge/version-1.0.0-e0ad3a?style=flat-square)
-![Node](https://img.shields.io/badge/node-24%2B-22c55e?style=flat-square&logo=node.js&logoColor=white)
-![OS](https://img.shields.io/badge/OS-Ubuntu%2020.04%2B%20%7C%20Debian%2011%2B-0f1f44?style=flat-square&logo=linux&logoColor=white)
-![API](https://img.shields.io/badge/3x--ui%20v3-compatible-3b82f6?style=flat-square)
-![Release](https://img.shields.io/badge/distribution-protected%20bundle-1e293b?style=flat-square)
-[![Telegram](https://img.shields.io/badge/Telegram-%40Kingdom__VPN__Hub-26A5E4?style=flat-square&logo=telegram&logoColor=white)](https://t.me/Kingdom_VPN_Hub)
+![Version](https://img.shields.io/badge/version-1.0.0-b98a35?style=flat-square)
+![Node.js](https://img.shields.io/badge/Node.js-24%2B-0f1f44?style=flat-square&logo=node.js&logoColor=ddb563)
+![OS](https://img.shields.io/badge/OS-Ubuntu%2020.04%2B%20%7C%20Debian%2011%2B-0f1f44?style=flat-square&logo=linux&logoColor=ddb563)
+![API](https://img.shields.io/badge/API-3x--ui%20v3%20Compatible-b98a35?style=flat-square)
+[![Website](https://img.shields.io/badge/Website-kingdomvpnhub.online-0f1f44?style=flat-square)](https://kingdomvpnhub.online)
+[![Telegram](https://img.shields.io/badge/Telegram-%40Kingdom__VPN__Hub-0f1f44?style=flat-square&logo=telegram&logoColor=ddb563)](https://t.me/Kingdom_VPN_Hub)
 
-[Quick Install](#-quick-install) · [Features](#-features) · [Dual Mode](#-dual-mode-api-on-vs-no-api) · [API Reference](#-3x-ui-v3-api-reference) · [Subscriptions](#-subscription-formats) · [Management](#-vps-management)
+[Quick Install](#quick-install) · [Features](#features) · [Dual Mode](#dual-mode-api-on-vs-no-api) · [API Reference](#api-reference-3x-ui-v3-compatible) · [Subscriptions](#subscription-formats) · [VPS Management](#vps-management)
 
 </div>
 
 ---
+
+> **Built by Kingdom VPN Hub** — Designed as a self-contained, zero-dependency production control panel for managing multi-protocol Xray nodes, client subscriptions, and VPS tunnels with full `3x-ui` v3 API compatibility.
 
 ## Quick Install
 
@@ -59,13 +57,13 @@ KINGDOM_PORT=2053 KINGDOM_BASE_PATH=/mypanel KINGDOM_API_MODE=0 \
 | :--- | :--- |
 | **Protocols & Core** | VLESS (`WS`, `gRPC`, `TCP REALITY Vision`), VMess, Trojan, Shadowsocks, WireGuard (`peers` schema), Hysteria2 (`hysteria2.json` export), native **X25519 Keygen** |
 | **Inbound & Client Ops** | Full Add / **Edit** / Toggle / Delete for both inbounds and clients (preserves UUID & traffic counters on rename), bulk client creation, **Custom 1-Click Presets**, quota & expiry auto-disable |
-| **1-Click Migration** | Built-in **Import 3x-ui / MKGNPC** tool pulls remote inbounds & clients directly over API while safely skipping duplicate ports |
+| **1-Click Migration** | Built-in **Import from 3x-ui & compatible panels** tool pulls remote inbounds & clients directly over API while safely skipping duplicate ports |
 | **Routing & Outbounds** | Editable **Xray Outbounds JSON** (WARP / Proxy / Freedom) and **Routing Rules JSON** directly from Settings |
 | **Security & Auth** | Optional **2FA (TOTP Authenticator)** login with QR setup, CSRF protection, loopback-safe rate limiting, `0600`/`0700` file permissions, scoped Bearer tokens |
 | **Live IP Control** | Real-time online IP detection from Xray `access.log` with `Online (N IP)` badges and automatic excess-IP dropping via `iptables` / `ip6tables` |
 | **Tunnel & VPS Stack** | Manage `SSH/WS`, `OpenVPN/FastDNS`, `UDP Custom`, `Dropbear`, `Nginx`, `HAProxy`, `Fail2Ban`, and persistent **TCP BBR** (`/etc/sysctl.d/`) |
 | **DNS, TLS & Backups** | **Cloudflare Auto-DNS** (`A` record upsert), **TLS Cert issuance** (`acme.sh` / OpenSSL) with **HTTPS hot-reload**, Telegram login/quota alerts, **WAL-safe SQLite backups**, and **Auto-Backup / Auto-Reboot scheduler** |
-| **UI & Localization** | Clean dark/light themes, responsive desktop & mobile layout, **Khmer & English** (`ខ្មែរ` / `EN`) switching |
+| **UI & Localization** | **Royal Navy & Champagne Gold** dark/light themes, responsive desktop & mobile layout, **Khmer & English** (`ខ្មែរ` / `EN`) switching |
 
 ---
 
@@ -84,7 +82,7 @@ Switch anytime from the **API & Tokens** page or during installation:
 
 ---
 
-## `3x-ui` v3 API Reference
+## API Reference (3x-ui v3 Compatible)
 
 Authenticate using either a **Scoped Bearer Token** (`Authorization: Bearer kvh_...`) or a session cookie from `POST <basePath>/login`.  
 Interactive schema is served live at: `GET <basePath>/panel/api/openapi.json`.
@@ -171,7 +169,7 @@ curl -fsSL https://raw.githubusercontent.com/yuleang2026/Kingdom-Panel/main/inst
 
 <div align="center">
 
-**Kingdom VPN Hub**  
+**Kingdom Panel** — Crafted by **[Kingdom VPN Hub](https://kingdomvpnhub.online)**  
 Website: [kingdomvpnhub.online](https://kingdomvpnhub.online) · Support & Updates: [@Kingdom_VPN_Hub](https://t.me/Kingdom_VPN_Hub)
 
 </div>
