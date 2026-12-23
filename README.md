@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="assets/panel-favicon.svg" alt="Kingdom Panel" width="112" />
+<img src="assets/kingdom-icon.png" alt="Kingdom Panel" width="96" />
 
 # KINGDOM PANEL
 
