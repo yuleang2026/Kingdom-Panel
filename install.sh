@@ -12,7 +12,7 @@ NC='\033[0m'
 REPO_BASE="${KINGDOM_PANEL_REPO:-https://raw.githubusercontent.com/yuleang2026/Kingdom-Panel/main}"
 INSTALL_DIR="/usr/local/kingdom-panel"
 ETC_DIR="/etc/kingdom-panel"
-SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]:-$0}")" 2>/dev/null && pwd || echo "")"
 
 if [ "$(id -u)" -ne 0 ]; then
   echo -e "${RED}Please run as root (sudo bash install.sh).${NC}"
@@ -44,18 +44,46 @@ fi
 # 2. Install Xray-core if not already installed
 if ! command -v xray >/dev/null 2>&1; then
   echo -e "${GREEN}Installing Xray-core...${NC}"
-  bash -c "$(curl -L https://github.com/XTLS/Xray-install/raw/main/install-release.sh)" @ install -u root
+  bash -c "$(curl -fsSL https://github.com/XTLS/Xray-install/raw/main/install-release.sh)" @ install -u root
 fi
 
-# 3. Install Kingdom Panel bundle (local-first or public repo release)
+# 3. Install Kingdom Panel bundle (local-first or public repo release with SHA-256 verification)
 mkdir -p "$INSTALL_DIR" "$ETC_DIR"
 chmod 700 "$ETC_DIR"
-if [ -f "${SCRIPT_DIR}/kingdom-panel.cjs" ]; then
-  cp -f "${SCRIPT_DIR}/kingdom-panel.cjs" "${INSTALL_DIR}/kingdom-panel.cjs"
+TMP_BUNDLE="${INSTALL_DIR}/kingdom-panel.cjs.tmp"
+if [ -n "$SCRIPT_DIR" ] && [ -f "${SCRIPT_DIR}/kingdom-panel.cjs" ]; then
+  cp -f "${SCRIPT_DIR}/kingdom-panel.cjs" "$TMP_BUNDLE"
 else
-  curl -fsSL "${REPO_BASE}/kingdom-panel.cjs" -o "${INSTALL_DIR}/kingdom-panel.cjs"
+  curl -fsSL "${REPO_BASE}/kingdom-panel.cjs" -o "$TMP_BUNDLE"
+  TMP_SHA="${INSTALL_DIR}/kingdom-panel.cjs.sha256.tmp"
+  if curl -fsSL "${REPO_BASE}/kingdom-panel.cjs.sha256" -o "$TMP_SHA" 2>/dev/null; then
+    EXPECTED_HASH="$(awk '{print $1}' "$TMP_SHA")"
+    ACTUAL_HASH="$(sha256sum "$TMP_BUNDLE" | awk '{print $1}')"
+    rm -f "$TMP_SHA"
+    if [ -z "$EXPECTED_HASH" ] || [ "$EXPECTED_HASH" != "$ACTUAL_HASH" ]; then
+      rm -f "$TMP_BUNDLE"
+      echo -e "${RED}SHA-256 verification failed for kingdom-panel.cjs! Aborting.${NC}"
+      exit 1
+    fi
+    echo -e "${GREEN}Verified SHA-256 checksum for kingdom-panel.cjs.${NC}"
+  else
+    rm -f "$TMP_SHA"
+  fi
 fi
-chmod 700 "${INSTALL_DIR}/kingdom-panel.cjs"
+chmod 700 "$TMP_BUNDLE"
+mv -f "$TMP_BUNDLE" "${INSTALL_DIR}/kingdom-panel.cjs"
+
+# Logrotate for Xray access.log so disk never fills up
+cat > /etc/logrotate.d/kingdom-xray <<'LREOF'
+/var/log/xray/*.log {
+  daily
+  rotate 7
+  missingok
+  notifempty
+  compress
+  copytruncate
+}
+LREOF
 
 # 4. Interactive or env configuration
 PANEL_PORT="${KINGDOM_PORT:-}"
@@ -88,11 +116,24 @@ if [ -z "$API_MODE" ] && [ -t 0 ]; then
 fi
 API_MODE="${API_MODE:-1}"
 
-INIT_USER="kvh_$(openssl rand -hex 3)"
-INIT_PASS="$(openssl rand -base64 12 | tr -dc 'A-Za-z0-9')"
 NODE_BIN="$(command -v node)"
-
-cat > "${ETC_DIR}/panel.env" <<EOF
+EXISTING_ENV=0
+if [ -f "${ETC_DIR}/panel.env" ]; then
+  EXISTING_ENV=1
+  echo -e "${GREEN}Existing ${ETC_DIR}/panel.env found — preserving credentials and settings.${NC}"
+  # shellcheck disable=SC1090
+  source "${ETC_DIR}/panel.env"
+  PANEL_PORT="${KINGDOM_PORT:-$PANEL_PORT}"
+  BASE_PATH="${KINGDOM_BASE_PATH:-$BASE_PATH}"
+  API_MODE="${KINGDOM_API_ENABLED:-$API_MODE}"
+  INIT_USER="${KINGDOM_INIT_USER:-<preserved>}"
+  INIT_PASS="${KINGDOM_INIT_PASS:-<preserved>}"
+else
+  INIT_USER="kvh_$(openssl rand -hex 3)"
+  INIT_PASS="$(openssl rand -base64 12 | tr -dc 'A-Za-z0-9')"
+  (
+    umask 077
+    cat > "${ETC_DIR}/panel.env" <<EOF
 NODE_ENV=production
 KINGDOM_DB=${ETC_DIR}/panel.db
 KINGDOM_PORT=${PANEL_PORT}
@@ -101,9 +142,10 @@ KINGDOM_API_ENABLED=${API_MODE}
 KINGDOM_INIT_USER=${INIT_USER}
 KINGDOM_INIT_PASS=${INIT_PASS}
 EOF
-chmod 600 "${ETC_DIR}/panel.env"
+  )
+fi
 
-# 5. Create systemd service
+# 5. Create hardened systemd service
 cat > /etc/systemd/system/kingdom-panel.service <<EOF
 [Unit]
 Description=Kingdom VPN Hub Web Panel
@@ -115,6 +157,10 @@ EnvironmentFile=${ETC_DIR}/panel.env
 ExecStart=${NODE_BIN} ${INSTALL_DIR}/kingdom-panel.cjs
 Restart=always
 RestartSec=3
+PrivateTmp=yes
+ProtectHome=yes
+ProtectKernelLogs=yes
+LimitNOFILE=65535
 
 [Install]
 WantedBy=multi-user.target
@@ -123,11 +169,13 @@ EOF
 systemctl daemon-reload
 systemctl enable --now kingdom-panel
 
-SERVER_IP=$(curl -sS ipv4.icanhazip.com || hostname -I | awk '{print $1}')
+SERVER_IP=$(curl -fsS --max-time 5 https://ipv4.icanhazip.com 2>/dev/null || hostname -I | awk '{print $1}')
 echo -e "${GOLD}================================================${NC}"
-echo -e "${GREEN}Kingdom VPN Hub Panel Installed Successfully!${NC}"
+echo -e "${GREEN}Kingdom VPN Hub Panel $([ "$EXISTING_ENV" -eq 1 ] && echo 'Updated' || echo 'Installed') Successfully!${NC}"
 echo -e "Access URL : http://${SERVER_IP}:${PANEL_PORT}${BASE_PATH}"
-echo -e "Username   : ${INIT_USER}"
-echo -e "Password   : ${INIT_PASS}"
+if [ "$EXISTING_ENV" -eq 0 ]; then
+  echo -e "Username   : ${INIT_USER}"
+  echo -e "Password   : ${INIT_PASS}"
+fi
 echo -e "API Mode   : $([ "$API_MODE" = "1" ] && echo 'ON (3x-ui v3 + Bearer Token)' || echo 'OFF (Standalone No-API)')"
 echo -e "${GOLD}================================================${NC}"
