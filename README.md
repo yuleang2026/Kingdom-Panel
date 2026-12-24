@@ -1,10 +1,12 @@
 <div align="center">
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/panel-sidebar.svg">
-  <source media="(prefers-color-scheme: light)" srcset="assets/panel-docs-light.svg">
-  <img alt="Kingdom Panel" src="assets/panel-sidebar.svg" width="300" />
-</picture>
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/panel-sidebar.svg">
+    <source media="(prefers-color-scheme: light)" srcset="assets/panel-docs-light.svg">
+    <img alt="Kingdom Panel" src="assets/panel-sidebar.svg" width="280" />
+  </picture>
+</p>
 
 **Official Multi-Protocol Xray & VPS Control Panel by [Kingdom VPN Hub](https://kingdomvpnhub.online)**  
 Engineered for high-reliability VPN operations, dual API / Standalone security, and clean bilingual (ខ្មែរ / EN) management.
