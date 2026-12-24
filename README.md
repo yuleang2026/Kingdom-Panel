@@ -3,10 +3,8 @@
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/panel-sidebar.svg">
   <source media="(prefers-color-scheme: light)" srcset="assets/panel-docs-light.svg">
-  <img alt="Kingdom Panel" src="assets/panel-sidebar.svg" width="340" />
+  <img alt="Kingdom Panel" src="assets/panel-sidebar.svg" width="300" />
 </picture>
-
-<br /><br />
 
 **Official Multi-Protocol Xray & VPS Control Panel by [Kingdom VPN Hub](https://kingdomvpnhub.online)**  
 Engineered for high-reliability VPN operations, dual API / Standalone security, and clean bilingual (ខ្មែរ / EN) management.
@@ -15,7 +13,6 @@ Engineered for high-reliability VPN operations, dual API / Standalone security, 
 ![Node.js](https://img.shields.io/badge/Node.js-24%2B-0f1f44?style=flat-square&logo=node.js&logoColor=ddb563)
 ![OS](https://img.shields.io/badge/OS-Ubuntu%2020.04%2B%20%7C%20Debian%2011%2B-0f1f44?style=flat-square&logo=linux&logoColor=ddb563)
 ![API](https://img.shields.io/badge/API-3x--ui%20v3%20Compatible-b98a35?style=flat-square)
-[![Website](https://img.shields.io/badge/Website-kingdomvpnhub.online-0f1f44?style=flat-square)](https://kingdomvpnhub.online)
 [![Telegram](https://img.shields.io/badge/Telegram-%40Kingdom__VPN__Hub-0f1f44?style=flat-square&logo=telegram&logoColor=ddb563)](https://t.me/Kingdom_VPN_Hub)
 
 [Quick Install](#quick-install) · [Features](#features) · [Dual Mode](#dual-mode-api-on-vs-no-api) · [API Reference](#api-reference-3x-ui-v3-compatible) · [Subscriptions](#subscription-formats) · [VPS Management](#vps-management)
