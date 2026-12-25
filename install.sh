@@ -169,7 +169,8 @@ WantedBy=multi-user.target
 EOF
 
 systemctl daemon-reload
-systemctl enable --now kingdom-panel
+systemctl enable kingdom-panel
+systemctl restart kingdom-panel
 
 cat > /usr/local/bin/kingdom-panel-update <<'UPDEOF'
 #!/usr/bin/env bash
