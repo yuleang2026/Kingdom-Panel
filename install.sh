@@ -44,9 +44,7 @@ fi
 # 2. Install Xray-core if not already installed
 if ! command -v xray >/dev/null 2>&1; then
   echo -e "${GREEN}Installing Xray-core...${NC}"
-  curl -fsSL https://github.com/XTLS/Xray-install/raw/main/install-release.sh -o /tmp/xray-install.sh
-  bash /tmp/xray-install.sh install
-  rm -f /tmp/xray-install.sh
+  bash -c "$(curl -fsSL https://github.com/XTLS/Xray-install/raw/main/install-release.sh)" @ install -u root
 fi
 
 # 3. Install Kingdom Panel bundle (local-first or public repo release with SHA-256 verification)
