@@ -44,7 +44,9 @@ fi
 # 2. Install Xray-core if not already installed
 if ! command -v xray >/dev/null 2>&1; then
   echo -e "${GREEN}Installing Xray-core...${NC}"
-  bash -c "$(curl -fsSL https://github.com/XTLS/Xray-install/raw/main/install-release.sh)" @ install -u root
+  curl -fsSL https://github.com/XTLS/Xray-install/raw/main/install-release.sh -o /tmp/xray-install.sh
+  bash /tmp/xray-install.sh install
+  rm -f /tmp/xray-install.sh
 fi
 
 # 3. Install Kingdom Panel bundle (local-first or public repo release with SHA-256 verification)
@@ -168,6 +170,16 @@ EOF
 
 systemctl daemon-reload
 systemctl enable --now kingdom-panel
+
+cat > /usr/local/bin/kingdom-panel-update <<'UPDEOF'
+#!/usr/bin/env bash
+set -euo pipefail
+curl -fsSL https://raw.githubusercontent.com/yuleang2026/Kingdom-Panel/main/install.sh -o /tmp/kvh-install.sh
+sed -i 's/\r$//' /tmp/kvh-install.sh
+bash /tmp/kvh-install.sh
+rm -f /tmp/kvh-install.sh
+UPDEOF
+chmod +x /usr/local/bin/kingdom-panel-update
 
 SERVER_IP=$(curl -fsS --max-time 5 https://ipv4.icanhazip.com 2>/dev/null || hostname -I | awk '{print $1}')
 echo -e "${GOLD}================================================${NC}"
