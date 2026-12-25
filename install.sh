@@ -45,7 +45,7 @@ fi
 if ! command -v xray >/dev/null 2>&1; then
   echo -e "${GREEN}Installing Xray-core...${NC}"
   curl -fsSL https://github.com/XTLS/Xray-install/raw/main/install-release.sh -o /tmp/xray-install.sh
-  bash /tmp/xray-install.sh install -u root
+  bash /tmp/xray-install.sh install
   rm -f /tmp/xray-install.sh
 fi
 
